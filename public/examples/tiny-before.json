@@ -1,0 +1,19 @@
+{
+  "inventory": {
+    "North Depot": {
+      "price": 19.5,
+      "status": "Pending",
+      "tags": "red,blue",
+      "details": {
+        "owner": "Operations"
+      }
+    },
+    "South Depot": {
+      "price": 22,
+      "status": "Active"
+    }
+  },
+  "metadata": {
+    "revision": "A"
+  }
+}

@@ -1,0 +1,214 @@
+.jds-overview {
+  --jds-map-type: var(--jds-type, #8a65b2);
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 16px 13px;
+  box-sizing: border-box;
+  color: var(--jds-text, #202c33);
+  font-family: var(--jds-font, system-ui);
+  font-size: 12px;
+}
+.jds-ov-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--jds-border, #d9e0df);
+}
+.jds-ov-title > svg {
+  color: var(--jds-muted, #566860);
+  flex: none;
+}
+.jds-ov-title h2 {
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 0;
+}
+.jds-ov-collapse {
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 4px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--jds-muted, #566860);
+  cursor: pointer;
+}
+.jds-ov-collapse:hover {
+  background: var(--jds-subtle, #f0f5f2);
+  color: var(--jds-text, #202c33);
+}
+.jds-ov-collapse:focus-visible,
+.jds-map-canvas:focus-visible {
+  outline: 2px solid var(--jds-accent, #08776c);
+  outline-offset: 2px;
+}
+.jds-map-top {
+  margin-top: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  justify-content: space-between;
+}
+.jds-map-top > :first-child,
+.jds-ov-stats h3 {
+  font-size: 12px;
+  font-weight: 650;
+}
+.jds-map-top > :last-child {
+  color: var(--jds-muted, #566860);
+  font-size: 10px;
+}
+.jds-map-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 13px 0 4px;
+  color: var(--jds-muted, #566860);
+  font: 10px var(--jds-mono, monospace);
+}
+.jds-map-frame {
+  position: relative;
+  border: 1px solid var(--jds-border, #d9e0df);
+  border-radius: 5px;
+  background: var(--jds-subtle, #edf1f0);
+  height: clamp(160px, 23.5vh, 235px);
+}
+.jds-map-canvas {
+  cursor: crosshair;
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+}
+.jds-map-pointer,
+.jds-map-row-pointer {
+  pointer-events: none;
+  position: absolute;
+}
+.jds-map-pointer {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: solid 2px var(--jds-accent, #08776c);
+  box-shadow:
+    0 0 0 1px #fff,
+    0 0 0 2px #15494361;
+}
+.jds-map-row-pointer {
+  width: 100%;
+  height: 1px;
+  background: var(--jds-accent, #08776c);
+  box-shadow: 0 0 0 1px white;
+}
+.jds-map-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+  margin-top: 7px;
+  color: var(--jds-muted, #566860);
+  font-size: 10px;
+}
+.jds-map-caption > span {
+  white-space: nowrap;
+}
+.jds-map-legend {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--jds-muted, #566860);
+}
+.jds-map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+.jds-map-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  font: 700 9px/10px system-ui;
+  font-style: normal;
+  text-align: center;
+  color: #fff;
+}
+.jds-key-modified {
+  background: var(--jds-modified, #b98225);
+}
+.jds-key-modified::before {
+  content: '•';
+}
+.jds-key-added {
+  background: var(--jds-added, #249166);
+}
+.jds-key-added::before {
+  content: '+';
+}
+.jds-key-removed {
+  background: var(--jds-removed, #cb625b);
+}
+.jds-key-removed::before {
+  content: '−';
+}
+.jds-overview[data-theme='dark'] {
+  --jds-map-type: var(--jds-type, #c9a6e9);
+}
+.jds-key-typeChanged {
+  background: var(--jds-map-type);
+}
+.jds-key-typeChanged::before {
+  content: '⇄';
+}
+.jds-key-selected {
+  color: var(--jds-accent, #08776c);
+  margin-left: -1px;
+  margin-right: -1px;
+}
+.jds-ov-stats {
+  border-top: 1px solid var(--jds-border, #d9e0df);
+  padding-top: 16px;
+}
+.jds-ov-stats h3 {
+  margin: 0;
+  font-family: inherit;
+}
+.jds-ov-stats dl {
+  margin: 9px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.jds-ov-stats dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+.jds-ov-stats dt {
+  color: var(--jds-muted, #566860);
+  font-size: 11px;
+}
+.jds-ov-stats dd {
+  margin: 0;
+  font: 11px var(--jds-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.jds-ov-sr {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

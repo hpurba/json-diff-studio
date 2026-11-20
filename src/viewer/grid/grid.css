@@ -1,0 +1,288 @@
+.jds-grid {
+  --jds-grid-line: color-mix(in srgb, var(--jds-border, #d9e0df) 70%, var(--jds-surface, white));
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.jds-grid .ag-root-wrapper {
+  border-radius: 0;
+}
+.jds-grid .ag-cell {
+  display: flex;
+  align-items: center;
+}
+.jds-grid .ag-cell-wrapper,
+.jds-grid .ag-cell-value:not(.ag-cell) {
+  min-width: 0;
+  width: 100%;
+}
+.jds-grid .ag-header-cell {
+  font-size: 12px;
+}
+.jds-grid .ag-header-cell-label {
+  gap: 2px;
+  min-width: 0;
+}
+.jds-grid .ag-header-cell-text {
+  min-width: 0;
+}
+.jds-field-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.jds-field-heading > svg {
+  flex: none;
+}
+.jds-header-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jds-header-count,
+.jds-nested-count {
+  flex: none;
+  border: 1px solid var(--jds-border, #d9e0df);
+  border-radius: 4px;
+  line-height: 1.25;
+  padding: 0 3px;
+  color: var(--jds-muted, #53655e);
+  font-size: 10px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.jds-count-added {
+  color: var(--jds-added, #177550);
+}
+.jds-count-removed {
+  color: var(--jds-removed, #b84f50);
+}
+.jds-grid .jds-count-cell-header {
+  padding-inline: 4px;
+}
+.jds-grid .jds-count-cell-header .ag-header-cell-label {
+  justify-content: center;
+}
+.jds-count-header {
+  display: flex;
+  align-items: center;
+}
+.jds-grid .jds-count-cell {
+  padding-inline: 1px;
+  justify-content: center;
+}
+.jds-grid .jds-count-cell .ag-cell-wrapper,
+.jds-grid .jds-count-cell .ag-cell-value {
+  text-align: center;
+}
+.jds-gutter-active,
+.jds-gutter-zero {
+  font-family: var(--jds-mono, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  min-width: 19px;
+  padding-inline: 3px;
+  box-sizing: border-box;
+}
+.jds-gutter-active {
+  border-radius: 4px;
+  color: var(--jds-muted, #53655e);
+  background: var(--jds-subtle, #f1f4f3);
+}
+.jds-gutter-zero {
+  color: color-mix(in srgb, var(--jds-muted, #53655e) 65%, var(--jds-surface, white));
+}
+.jds-row-content,
+.jds-cell-value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  gap: 6px;
+}
+.jds-row-name,
+.jds-value-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jds-row-name {
+  font-size: 13px;
+  font-weight: 550;
+}
+.jds-row-removed-name .jds-row-name {
+  text-decoration: line-through;
+  text-decoration-color: var(--jds-removed, #b84f50);
+}
+.jds-row-flag {
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding-inline: 2px;
+  font-size: 11px;
+  line-height: 1;
+}
+.jds-row-added {
+  color: var(--jds-added, #177550);
+}
+.jds-row-removed {
+  color: var(--jds-removed, #b84f50);
+}
+.jds-row-typeChanged {
+  color: var(--jds-type, #8a65b2);
+}
+.jds-grid[data-theme='dark'] .jds-row-typeChanged {
+  color: var(--jds-type, #c9a6e9);
+}
+.jds-grid .jds-current-row {
+  background: var(--jds-accent-soft, #e7f3f0);
+  color: var(--jds-accent, #0a766d);
+}
+.jds-grid .jds-current-row.jds-row-name-cell {
+  box-shadow: inset 3px 0 var(--jds-accent, #0a766d);
+}
+.jds-grid .jds-data-cell {
+  font-variant-numeric: tabular-nums;
+}
+.jds-grid .jds-cell-number .jds-cell-value {
+  justify-content: flex-end;
+}
+.jds-grid .jds-cell-number .jds-value-text {
+  font-family: var(--jds-mono, monospace);
+  font-size: 12px;
+}
+.jds-grid .jds-cell-absent,
+.jds-grid .jds-cell-special {
+  color: var(--jds-muted, #53655e);
+  font-style: italic;
+}
+.jds-struct-icon {
+  color: var(--jds-muted, #53655e);
+  flex: none;
+}
+.jds-cell-modified,
+.jds-cell-type {
+  --jds-marker: var(--jds-modified, #a77011);
+  background: color-mix(in srgb, var(--jds-marker) 12%, var(--jds-surface, white));
+}
+.jds-cell-type {
+  --jds-marker: var(--jds-type, #8a65b2);
+}
+.jds-grid[data-theme='dark'] .jds-cell-type {
+  --jds-marker: var(--jds-type, #c9a6e9);
+}
+.jds-cell-added {
+  --jds-marker: var(--jds-added, #177550);
+  background: color-mix(in srgb, var(--jds-marker) 10%, var(--jds-surface, white));
+}
+.jds-cell-removed {
+  --jds-marker: var(--jds-removed, #b84f50);
+  background: color-mix(in srgb, var(--jds-marker) 10%, var(--jds-surface, white));
+}
+.jds-grid .jds-cell-removed .jds-value-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--jds-marker);
+}
+.jds-grid :is(.jds-cell-added, .jds-cell-removed, .jds-cell-modified, .jds-cell-type) {
+  padding-left: 20px;
+}
+.jds-cell-modified::before,
+.jds-cell-added::before,
+.jds-cell-removed::before,
+.jds-cell-type::before {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  translate: 0 -50%;
+  color: var(--jds-marker);
+  line-height: 1;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.jds-cell-modified::before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  background: var(--jds-marker);
+  rotate: 45deg;
+}
+.jds-cell-added::before {
+  content: '+';
+}
+.jds-cell-removed::before {
+  content: '−';
+}
+.jds-cell-type::before {
+  content: '⇄';
+  font-size: 11px;
+}
+.jds-grid .ag-cell.jds-cell-selected {
+  outline: solid 2px var(--jds-accent, #0a766d);
+  outline-offset: -2px;
+  animation: jds-destination var(--jds-emphasis, 480ms) ease-out;
+}
+.jds-grid .ag-cell:focus-visible,
+.jds-grid .ag-header-cell:focus-visible {
+  outline: 2px solid var(--jds-accent, #0a766d);
+  outline-offset: -2px;
+}
+@keyframes jds-destination {
+  from {
+    box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--jds-accent, #0a766d) 28%, transparent);
+  }
+  to {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+.jds-cell-preview {
+  z-index: 10;
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: min(250px, calc(100% - 10px));
+  padding: 10px 12px;
+  border: 1px solid var(--jds-border, #d9e0df);
+  border-radius: 8px;
+  background: var(--jds-surface, white);
+  color: var(--jds-text, #202c33);
+  box-shadow: 0 5px 20px #10292126;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.jds-preview-path,
+.jds-preview-line > code {
+  font-family: var(--jds-mono, monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jds-preview-path {
+  color: var(--jds-muted, #53655e);
+  font-size: 11px;
+}
+.jds-preview-line {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 5px;
+  align-items: baseline;
+}
+.jds-preview-line > b {
+  font-weight: 550;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-grid .ag-cell.jds-cell-selected {
+    animation: none;
+  }
+}

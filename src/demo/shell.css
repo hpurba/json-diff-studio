@@ -1,0 +1,174 @@
+.jds .jds-presets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  color: var(--jds-muted);
+  white-space: nowrap;
+}
+.jds .jds-presets select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 7px 17px 7px 0;
+  cursor: pointer;
+  font-weight: 530;
+  font-size: 12px;
+  max-width: 175px;
+}
+.jds .jds-presets > svg:last-child {
+  position: absolute;
+  right: 2px;
+  pointer-events: none;
+}
+.jds .jds-import-dialog {
+  border: 1px solid var(--jds-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 90px #101c3650;
+  color: var(--jds-text);
+  background: var(--jds-surface);
+  width: min(470px, calc(100% - 24px));
+  padding: 23px;
+  max-height: 85dvh;
+}
+.jds .jds-import-dialog::backdrop {
+  background: #14222a65;
+}
+.jds .jds-dialog-title,
+.jds .jds-dialog-foot,
+.jds .jds-sample-links,
+.jds .jds-file-drop span,
+.jds .jds-file-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.jds .jds-dialog-title h2 {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  margin: 0;
+  flex: 1;
+}
+.jds .jds-import-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--jds-accent-soft);
+  color: var(--jds-accent);
+  height: 34px;
+  width: 34px;
+}
+.jds .jds-import-dialog > p {
+  color: var(--jds-muted);
+  margin: 14px 0 18px;
+  font-size: 13px;
+}
+.jds .jds-file-drop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 14px;
+  border: 1px dashed var(--jds-border);
+  border-radius: 8px;
+  background: var(--jds-subtle);
+  margin-top: 9px;
+  gap: 7px;
+}
+.jds .jds-file-drop span {
+  color: var(--jds-muted);
+  font: 11px var(--jds-mono);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.jds .jds-file-input {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.jds .jds-file-input input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.jds .jds-file-input:focus-within {
+  outline: 2px solid var(--jds-accent);
+}
+.jds .jds-file-state {
+  grid-column: 1/-1;
+  color: var(--jds-muted);
+  overflow-wrap: anywhere;
+}
+.jds .jds-file-state.ready {
+  color: var(--jds-added);
+}
+.jds .jds-file-state.error {
+  color: var(--jds-removed);
+}
+.jds .jds-sample-links {
+  margin: 16px 0;
+  gap: 10px;
+  font-size: 12px;
+}
+.jds .jds-sample-links span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--jds-muted);
+}
+.jds .jds-sample-links a {
+  color: var(--jds-accent);
+}
+.jds .jds-dialog-foot {
+  justify-content: space-between;
+  margin-top: 16px;
+  border-top: 1px solid var(--jds-border);
+  padding-top: 14px;
+}
+@media (max-width: 760px) {
+  .jds .jds-import-extra {
+    display: none;
+  }
+  .jds .jds-presets {
+    gap: 0;
+  }
+  .jds .jds-presets > svg:first-child {
+    display: none;
+  }
+  .jds .jds-presets select {
+    max-width: 102px;
+    font-size: 11px;
+  }
+  .jds .jds-app-actions .jds-primary {
+    height: 30px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 405px) {
+  .jds .jds-presets {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 30px;
+    border-radius: 5px;
+  }
+  .jds .jds-presets > svg:first-child {
+    display: block;
+  }
+  .jds .jds-presets > svg:last-child {
+    display: none;
+  }
+  .jds .jds-presets select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    padding: 0;
+  }
+  .jds .jds-presets:focus-within {
+    outline: 2px solid var(--jds-accent);
+  }
+}

@@ -1,0 +1,758 @@
+.jds-panel {
+  --p-surface: var(--jds-surface, #fff);
+  --p-subtle: var(--jds-subtle, #f5f7f8);
+  --p-text: var(--jds-text, #182c3a);
+  --p-muted: var(--jds-muted, #596976);
+  --p-border: var(--jds-border, #dce2e5);
+  --p-accent: var(--jds-accent, #006f68);
+  --p-accent-soft: var(--jds-accent-soft, #e9f5f2);
+  --p-modified: var(--jds-modified, #a1660e);
+  --p-added: var(--jds-added, #197348);
+  --p-removed: var(--jds-removed, #b04c40);
+  --p-mono: var(--jds-mono, ui-monospace, monospace);
+  background: var(--p-surface);
+  color: var(--p-text);
+  display: flex;
+  flex-direction: column;
+  font: 400 13px/1.4 var(--jds-font, Inter, system-ui, sans-serif);
+  height: 100%;
+  isolation: isolate;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+.jds-panel *,
+.jds-panel *::before,
+.jds-panel *::after {
+  box-sizing: border-box;
+}
+.jds-panel button,
+.jds-panel select {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.jds-panel button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.jds-panel button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+.jds-panel button,
+.jds-panel select,
+.jds-panel input {
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+.jds-panel :focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: -2px;
+}
+.jds-panel h2,
+.jds-panel h3,
+.jds-panel h4,
+.jds-panel p,
+.jds-panel pre {
+  margin: 0;
+}
+.jds-panel svg {
+  flex: 0 0 auto;
+  stroke-width: 1.7;
+}
+.jds-panel .jds-panel-heading,
+.jds-panel .jds-inspector-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  min-height: 48px;
+}
+.jds-panel .jds-panel-heading > svg {
+  color: var(--p-accent);
+}
+.jds-panel .jds-panel-heading h2 {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.jds-panel .jds-panel-heading > button {
+  margin-left: auto;
+}
+.jds-panel .jds-panel-icon {
+  align-items: center;
+  border-radius: 5px;
+  color: var(--p-muted);
+  display: inline-flex;
+  height: 26px;
+  justify-content: center;
+  width: 26px;
+}
+.jds-panel .jds-panel-icon:hover:enabled {
+  background: var(--p-subtle);
+  color: var(--p-accent);
+}
+.jds-panel .jds-log-tabs {
+  border-bottom: 1px solid var(--p-border);
+  display: flex;
+  flex: none;
+  gap: 20px;
+  padding: 0 16px;
+}
+.jds-panel .jds-log-tabs button {
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: var(--p-muted);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 560;
+  gap: 6px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 1px 3px;
+}
+.jds-panel .jds-log-tabs button[aria-pressed='true'] {
+  border-color: var(--p-accent);
+  color: var(--p-accent);
+}
+.jds-panel .jds-log-tabs button:hover {
+  color: var(--p-accent);
+}
+.jds-panel .jds-log-tabs button span {
+  background: var(--p-subtle);
+  border-radius: 5px;
+  font: 500 11px/17px var(--p-mono);
+  min-width: 19px;
+  padding: 0 5px;
+  text-align: center;
+}
+.jds-panel .jds-log-tabs button[aria-pressed='true'] span {
+  background: var(--p-accent-soft);
+}
+.jds-panel .jds-log-controls {
+  align-items: center;
+  border-bottom: 1px solid var(--p-border);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 43px;
+  padding: 7px 12px;
+  z-index: 3;
+}
+.jds-panel .jds-scope-select {
+  display: inline-flex;
+  position: relative;
+}
+.jds-panel .jds-scope-select select,
+.jds-panel .jds-picker-trigger {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 6px;
+  font-size: 12px;
+  height: 27px;
+}
+.jds-panel .jds-scope-select select {
+  appearance: none;
+  min-width: 108px;
+  padding: 0 23px 0 8px;
+}
+.jds-panel .jds-scope-select > svg {
+  color: var(--p-muted);
+  pointer-events: none;
+  position: absolute;
+  right: 7px;
+  top: 8px;
+}
+.jds-panel .jds-picker-trigger {
+  align-items: center;
+  color: var(--p-muted);
+  display: flex;
+  gap: 5px;
+  padding: 0 7px;
+}
+.jds-panel .jds-picker-trigger[data-filtered='true'] {
+  background: var(--p-accent-soft);
+  border-color: var(--p-accent);
+  color: var(--p-accent);
+}
+.jds-panel .jds-picker-trigger:hover,
+.jds-panel .jds-scope-select select:hover {
+  border-color: var(--p-muted);
+}
+.jds-panel .jds-kind-picker {
+  position: relative;
+}
+.jds-panel .jds-kind-menu {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #101e3426;
+  display: grid;
+  gap: 3px;
+  left: -20px;
+  margin: 0;
+  min-width: 155px;
+  padding: 8px;
+  position: absolute;
+  top: calc(100% + 5px);
+  z-index: 3;
+}
+.jds-panel .jds-kind-menu legend {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.jds-panel .jds-kind-menu label,
+.jds-panel .jds-string-tools label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+}
+.jds-panel .jds-kind-menu label {
+  border-radius: 4px;
+  gap: 8px;
+  min-height: 29px;
+  padding: 3px 4px;
+}
+.jds-panel .jds-kind-menu label:hover {
+  background: var(--p-subtle);
+}
+.jds-panel input[type='checkbox'] {
+  accent-color: var(--p-accent);
+  height: 14px;
+  margin: 0;
+  width: 14px;
+}
+.jds-panel .jds-visible-events {
+  color: var(--p-muted);
+  font-size: 11px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.jds-panel :is(.jds-log-scroll, .jds-pattern-scroll, .jds-inspector-scroll) {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.jds-panel .jds-log-scroll,
+.jds-panel .jds-pattern-scroll {
+  flex: 1 1 100px;
+  min-height: 48px;
+  overflow: auto;
+  position: relative;
+}
+.jds-panel .jds-log-heading,
+.jds-panel .jds-pattern-scope {
+  align-items: center;
+  background: var(--p-subtle);
+  border-bottom: 1px solid var(--p-border);
+  display: flex;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 13px;
+  width: 100%;
+}
+.jds-panel .jds-log-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.jds-panel .jds-log-heading > svg:first-child {
+  color: var(--p-muted);
+}
+.jds-panel .jds-log-heading strong,
+.jds-panel .jds-log-row-button strong,
+.jds-panel .jds-event-line :is(strong, small) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jds-panel .jds-log-heading strong {
+  font-size: 12px;
+  font-weight: 630;
+}
+.jds-panel .jds-section-count {
+  color: var(--p-muted);
+  font: 500 11px/1.4 var(--p-mono);
+  margin-left: auto;
+}
+.jds-panel .jds-log-heading > svg:last-child {
+  color: var(--p-muted);
+}
+.jds-panel .jds-log-row-button {
+  align-items: center;
+  border-bottom: 1px solid var(--p-border);
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 13px;
+  width: 100%;
+}
+.jds-panel .jds-log-row-button svg,
+.jds-panel .jds-log-row-button small {
+  color: var(--p-muted);
+}
+.jds-panel .jds-log-row-button strong {
+  font-size: 12px;
+  font-weight: 560;
+}
+.jds-panel .jds-log-row-button small {
+  flex: none;
+  font-size: 11px;
+  margin-left: auto;
+}
+.jds-panel .jds-turned {
+  transform: rotate(90deg);
+}
+.jds-panel .jds-event-entry {
+  align-items: flex-start;
+  border-bottom: 1px solid color-mix(in srgb, var(--p-border) 70%, transparent);
+  display: flex;
+  gap: 9px;
+  padding: 8px 14px;
+  position: relative;
+  width: 100%;
+}
+.jds-panel .jds-log-row-button:hover,
+.jds-panel .jds-event-entry:hover,
+.jds-panel .jds-pattern-trigger:hover {
+  background: var(--p-subtle);
+}
+.jds-panel .jds-event-entry[data-related='true'] {
+  background: color-mix(in srgb, var(--p-accent-soft) 55%, var(--p-surface));
+}
+.jds-panel .jds-event-entry[aria-current='true'] {
+  background: var(--p-accent-soft);
+  box-shadow: inset 3px 0 var(--p-accent);
+}
+.jds-panel .jds-nested-events .jds-event-entry {
+  padding-left: 34px;
+}
+.jds-panel [data-kind] {
+  --kind-ink: var(--p-muted);
+}
+.jds-panel [data-kind='modified'],
+.jds-panel [data-kind='typeChanged'] {
+  --kind-ink: var(--p-modified);
+}
+.jds-panel [data-kind='added'] {
+  --kind-ink: var(--p-added);
+}
+.jds-panel [data-kind='removed'] {
+  --kind-ink: var(--p-removed);
+}
+.jds-panel .jds-event-mark,
+.jds-panel .jds-kind-marker,
+.jds-panel .jds-kind-pill {
+  align-items: center;
+  background: color-mix(in srgb, var(--kind-ink) 11%, var(--p-surface));
+  border-radius: 4px;
+  color: var(--kind-ink);
+  display: inline-flex;
+}
+.jds-panel .jds-event-mark,
+.jds-panel .jds-kind-marker {
+  flex: none;
+  font: 600 14px/1 var(--p-mono);
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+}
+.jds-panel .jds-event-lines,
+.jds-panel .jds-pattern-trigger > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.jds-panel .jds-event-line {
+  align-items: baseline;
+  display: flex;
+  gap: 7px;
+  line-height: 18px;
+}
+.jds-panel .jds-event-line strong,
+.jds-panel .jds-pattern-trigger strong {
+  font-size: 13px;
+  font-weight: 590;
+}
+.jds-panel .jds-event-line small {
+  color: var(--p-muted);
+  flex: 0 1 auto;
+  font: 400 10.5px/1.4 var(--p-mono);
+}
+.jds-panel .jds-transition-preview {
+  align-items: center;
+  color: var(--p-muted);
+  display: flex;
+  font: 400 11.5px/1.5 var(--p-mono);
+  gap: 6px;
+  min-width: 0;
+}
+.jds-panel .jds-transition-preview span {
+  max-width: 52%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jds-panel .jds-inspector {
+  border-top: 1px solid var(--p-border);
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  max-height: 51%;
+  min-height: 80px;
+  position: relative;
+}
+.jds-panel .jds-inspector-bar {
+  border-bottom: 1px solid var(--p-border);
+  justify-content: space-between;
+  min-height: 39px;
+}
+.jds-panel .jds-inspector-bar > div {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+.jds-panel .jds-inspector-bar > div svg {
+  color: var(--p-accent);
+}
+.jds-panel .jds-inspector-bar h3 {
+  font-size: 13px;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+.jds-panel .jds-inspector-scroll {
+  min-height: 0;
+  overflow: auto;
+  padding: 13px 15px 16px;
+}
+.jds-panel .jds-inspected-title {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.jds-panel .jds-inspected-title h4 {
+  font: 600 17px/1.3 var(--jds-font, system-ui, sans-serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.jds-panel .jds-kind-pill {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  gap: 3px;
+  padding: 2px 5px;
+}
+.jds-panel .jds-kind-pill b {
+  font-family: var(--p-mono);
+  font-weight: 650;
+}
+.jds-panel .jds-inspected-path {
+  color: var(--p-muted);
+  display: block;
+  font: 400 11px/1.5 var(--p-mono);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.jds-panel .jds-value-pair {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 11px;
+}
+.jds-panel .jds-value-pair[data-wide='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jds-panel .jds-value-card {
+  background: var(--p-subtle);
+  border: 1px solid var(--p-border);
+  border-radius: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+}
+.jds-panel .jds-value-label {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 3px;
+  min-height: 20px;
+}
+.jds-panel .jds-value-label > span:first-child {
+  color: var(--p-text);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.jds-panel .jds-value-type {
+  color: var(--p-muted);
+  font: 400 10px/1.4 var(--p-mono);
+}
+.jds-panel .jds-value-label > .jds-copy-wrap {
+  margin-left: auto;
+}
+.jds-panel .jds-copy-wrap {
+  align-items: center;
+  display: inline-flex;
+  position: relative;
+}
+.jds-panel .jds-value-label .jds-copy-wrap button {
+  height: 22px;
+  width: 22px;
+}
+.jds-panel .jds-value-label .jds-copy-wrap button:hover {
+  background: var(--p-surface);
+}
+.jds-panel .jds-copy-feedback {
+  background: var(--p-text);
+  border-radius: 4px;
+  bottom: 100%;
+  color: var(--p-surface);
+  font-size: 10px;
+  padding: 3px 5px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  white-space: nowrap;
+  z-index: 2;
+}
+.jds-panel .jds-panel-sr {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.jds-panel .jds-exact-value {
+  color: var(--p-text);
+  font: 450 13px/1.55 var(--p-mono);
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  white-space: pre-wrap;
+}
+.jds-panel .jds-value-card[data-present='false'] .jds-exact-value {
+  color: var(--p-muted);
+  font-style: italic;
+}
+.jds-panel .jds-detail-link,
+.jds-panel .jds-focus-pattern,
+.jds-panel .jds-empty-action {
+  align-items: center;
+  border-radius: 4px;
+  color: var(--p-accent);
+  display: inline-flex;
+  font-size: 11.5px;
+  font-weight: 570;
+  gap: 4px;
+  min-height: 25px;
+}
+.jds-panel .jds-detail-link:hover,
+.jds-panel .jds-focus-pattern:hover,
+.jds-panel .jds-empty-action:hover {
+  text-decoration: underline;
+}
+.jds-panel .jds-value-card .jds-detail-link {
+  margin-top: 3px;
+}
+.jds-panel .jds-string-tools,
+.jds-panel .jds-delta {
+  align-items: center;
+  color: var(--p-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 7px;
+}
+.jds-panel .jds-string-tools label {
+  font-size: 11px;
+  gap: 5px;
+  min-height: 25px;
+}
+.jds-panel .jds-string-tools input[type='checkbox'] {
+  height: 12px;
+  width: 12px;
+}
+.jds-panel .jds-string-diff {
+  background: var(--p-subtle);
+  border-radius: 5px;
+  font: 400 12px/1.5 var(--p-mono);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.jds-panel .jds-string-diff ins {
+  background: color-mix(in srgb, var(--p-added) 13%, transparent);
+  color: var(--p-added);
+}
+.jds-panel .jds-string-diff del {
+  background: color-mix(in srgb, var(--p-removed) 13%, transparent);
+  color: var(--p-removed);
+}
+.jds-panel .jds-delta {
+  font-size: 11px;
+  justify-content: space-between;
+}
+.jds-panel .jds-delta strong {
+  color: var(--p-text);
+  font: 500 11.5px/1.5 var(--p-mono);
+}
+.jds-panel .jds-delta small {
+  color: var(--p-muted);
+  font-size: inherit;
+}
+.jds-panel .jds-related {
+  margin-top: 5px;
+}
+.jds-panel .jds-related > div button {
+  align-items: flex-start;
+  display: flex;
+  font-size: 11px;
+  gap: 4px;
+  padding: 5px 2px;
+  width: 100%;
+}
+.jds-panel .jds-related > div button span {
+  overflow-wrap: anywhere;
+}
+.jds-panel .jds-related > div button b {
+  color: var(--p-muted);
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.jds-panel .jds-hidden-notice {
+  background: var(--p-accent-soft);
+  border-radius: 5px;
+  color: var(--p-text);
+  display: grid;
+  font-size: 12px;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 8px 9px;
+}
+.jds-panel .jds-hidden-notice button {
+  color: var(--p-accent);
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.jds-panel .jds-detail-note,
+.jds-panel .jds-inspector-placeholder {
+  align-items: baseline;
+  color: var(--p-muted);
+  display: flex;
+  font-size: 12px;
+  gap: 5px;
+  margin-top: 8px;
+}
+.jds-panel .jds-inspector-placeholder {
+  padding: 3px 15px 15px;
+}
+.jds-panel .jds-panel-empty {
+  align-items: center;
+  color: var(--p-muted);
+  display: flex;
+  flex: 1 1 100px;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  min-height: 64px;
+  overflow: auto;
+  padding: 14px;
+  text-align: center;
+}
+.jds-panel .jds-panel-empty > svg {
+  color: var(--p-accent);
+}
+.jds-panel .jds-panel-empty strong {
+  color: var(--p-text);
+  font-size: 14px;
+  font-weight: 620;
+}
+.jds-panel .jds-panel-empty p {
+  font-size: 12px;
+  max-width: 250px;
+}
+.jds-panel .jds-pattern-scope {
+  color: var(--p-muted);
+  font-size: 12px;
+}
+.jds-panel .jds-pattern-scope small {
+  margin-left: auto;
+}
+.jds-panel .jds-pattern {
+  border-bottom: 1px solid var(--p-border);
+}
+.jds-panel .jds-pattern-trigger {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-height: 52px;
+  padding: 7px 13px;
+  width: 100%;
+}
+.jds-panel .jds-pattern-trigger > svg:first-child {
+  color: var(--p-accent);
+}
+.jds-panel .jds-pattern-trigger > small {
+  color: var(--p-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.jds-panel .jds-focus-pattern {
+  margin: 1px 13px 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jds-panel *,
+  .jds-panel *::before,
+  .jds-panel *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+.jds-panel .jds-panel-pager {
+  align-items: center;
+  background: var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+  color: var(--p-muted);
+  display: flex;
+  font-size: 11px;
+  gap: 3px;
+  padding: 3px 9px;
+}
+.jds-panel .jds-panel-pager > span {
+  margin-right: auto;
+}
+.jds-panel .jds-panel-pager button {
+  align-items: center;
+  border-radius: 4px;
+  display: inline-flex;
+  height: 23px;
+  justify-content: center;
+  padding: 0;
+  width: 23px;
+}
+.jds-panel .jds-panel-pager button:hover:enabled {
+  background: var(--p-subtle);
+  color: var(--p-accent);
+}
