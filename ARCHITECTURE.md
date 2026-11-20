@@ -62,7 +62,7 @@ AG Grid Community owns row and column virtualization, cell layout, sorting, colu
 
 The Canvas overview reads the sorted, displayed row and data-column handles from the grid. A click resolves fractional map coordinates against those handles. The selection overlay identifies a cell or row and is independent of the base raster. The map covers the complete displayed scope, including offscreen rows and fields. Resize and pixel-density changes redraw the canvas. Motion handles surrounding panels and details. AG Grid controls its own row movement. The viewer respects reduced-motion preferences. [AG Grid row animation](https://www.ag-grid.com/react-data-grid/row-animation/) · [Motion reduced motion](https://motion.dev/docs/react-use-reduced-motion)
 
-Theme and panel width use namespaced local-storage keys. Imported snapshots, event payloads and search text stay in browser memory. The demo and reusable viewer operate without a server-side comparison service.
+Theme, table zoom, and panel width use namespaced local-storage keys. Imported snapshots, event payloads and search text stay in browser memory. The demo and reusable viewer operate without a server-side comparison service.
 
 ## Measuring the data pipeline
 

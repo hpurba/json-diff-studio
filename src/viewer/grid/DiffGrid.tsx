@@ -1,6 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
 import { AgGridProvider, AgGridReact } from 'ag-grid-react'
-import { themeQuartz, type GridApi, type GridSizeChangedEvent } from 'ag-grid-community'
+import { themeQuartz, type GridApi } from 'ag-grid-community'
 import { useReducedMotion } from 'motion/react'
 import type { TableProjection, TableRow } from '../../projection'
 import {
@@ -12,14 +20,16 @@ import {
 } from './adapter'
 import type { DisplayedAxes, GridTarget } from './adapter'
 import { useCellPreview } from './preview'
+import { retainViewportOnZoom } from './zoomViewport'
+import { useGridSizing } from './useGridSizing'
 import { diffGridModules } from './modules'
 import './grid.css'
 
 const gridTheme = themeQuartz.withParams({
   fontFamily: 'var(--jds-font, system-ui)',
-  fontSize: 13,
-  iconSize: 14,
-  spacing: 5,
+  fontSize: 'calc(13px * var(--jds-grid-scale, 1))',
+  iconSize: 'calc(14px * var(--jds-grid-scale, 1))',
+  spacing: 'calc(5px * var(--jds-grid-scale, 1))',
   foregroundColor: 'var(--jds-text, #202c33)',
   backgroundColor: 'var(--jds-surface, #fff)',
   accentColor: 'var(--jds-accent, #0a766d)',
@@ -36,7 +46,7 @@ const gridTheme = themeQuartz.withParams({
   wrapperBorder: false,
   wrapperBorderRadius: 0,
   rowHoverColor: 'var(--jds-subtle, #f6f8f7)',
-  cellHorizontalPadding: 12,
+  cellHorizontalPadding: 'calc(12px * var(--jds-grid-scale, 1))',
   pinnedColumnBorder: { width: 1, color: 'var(--jds-border, #d9e0df)' },
   headerColumnResizeHandleHeight: '45%',
   headerColumnResizeHandleColor: 'var(--jds-border, #d9e0df)',
@@ -50,6 +60,8 @@ export interface DiffGridProps {
   onSelect: (target: GridTarget) => void
   onAxesChange: (axes: DisplayedAxes) => void
   theme: 'light' | 'dark'
+  /** Table-only scale in percent, bounded to 70–150. Defaults to 100. */
+  zoomPercent?: number
 }
 
 function sameIds(a: readonly string[], b: readonly string[]) {
@@ -64,10 +76,10 @@ export function DiffGrid(props: DiffGridProps) {
   useLayoutEffect(() => {
     latest.current = props
   })
+  const previousZoom = useRef(props.zoomPercent ?? 100)
   const reducedMotion = useReducedMotion()
   const lastAxes = useRef<DisplayedAxes | null>(null)
   const axesFrame = useRef(0)
-  const wideRowWidth = useRef<number | null>(null)
   const previousSelection = useRef<GridTarget | null>(null)
   const preview = useCellPreview(host, table)
   const adapter = useMemo(
@@ -79,6 +91,16 @@ export function DiffGrid(props: DiffGridProps) {
     [table],
   )
 
+  const sizing = useGridSizing(table.pointer, adapter.columnDefs, props.zoomPercent ?? 100)
+
+  useLayoutEffect(() => {
+    const prior = previousZoom.current
+    previousZoom.current = sizing.scale * 100
+    if (!api || api.isDestroyed() || prior === previousZoom.current) return
+    preview.dismiss()
+    return retainViewportOnZoom(api, latest.current.selected)
+  }, [api, sizing.scale, table, preview.dismiss])
+
   const rows = useMemo(
     () =>
       rowIds.flatMap((id) => {
@@ -87,18 +109,6 @@ export function DiffGrid(props: DiffGridProps) {
       }),
     [table, rowIds],
   )
-
-  const adaptPinnedWidth = useCallback(({ api, clientWidth }: GridSizeChangedEvent<TableRow>) => {
-    const rowColumn = api.getColumn(ROW_NAME_COLUMN)
-    if (!rowColumn || !clientWidth) return
-    if (clientWidth < 460 && wideRowWidth.current === null) {
-      wideRowWidth.current = rowColumn.getActualWidth()
-      api.setColumnWidths([{ key: rowColumn, newWidth: Math.min(wideRowWidth.current, 124) }])
-    } else if (clientWidth >= 460 && wideRowWidth.current !== null) {
-      api.setColumnWidths([{ key: rowColumn, newWidth: wideRowWidth.current }])
-      wideRowWidth.current = null
-    }
-  }, [])
 
   const scheduleAxes = useCallback((e: { api: GridApi<TableRow> }) => {
     cancelAnimationFrame(axesFrame.current)
@@ -145,6 +155,7 @@ export function DiffGrid(props: DiffGridProps) {
     <div
       ref={host}
       className="jds-grid"
+      style={{ '--jds-grid-scale': sizing.scale } as CSSProperties}
       data-theme={theme}
       data-ag-theme-mode={theme}
       aria-label="Snapshot comparison table"
@@ -154,6 +165,9 @@ export function DiffGrid(props: DiffGridProps) {
         <AgGridReact<TableRow>
           {...adapter}
           rowData={rows}
+          columnDefs={sizing.columnDefs}
+          rowHeight={Math.round(37 * sizing.scale)}
+          headerHeight={Math.round(39 * sizing.scale)}
           theme={gridTheme}
           animateRows={!reducedMotion}
           rowBuffer={4}
@@ -162,7 +176,8 @@ export function DiffGrid(props: DiffGridProps) {
             if (latest.current.selected) navigateToTarget(e.api, latest.current.selected)
             scheduleAxes(e)
           }}
-          onGridSizeChanged={adaptPinnedWidth}
+          onGridSizeChanged={sizing.onGridSizeChanged}
+          onColumnResized={sizing.onColumnResized}
           onModelUpdated={scheduleAxes}
           onDisplayedColumnsChanged={scheduleAxes}
           onColumnMoved={scheduleAxes}

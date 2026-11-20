@@ -17,6 +17,7 @@ import type { ProjectionSpec } from '../projection'
 import { DiffGrid } from './grid'
 import { ChangePanel } from './ChangePanel'
 import { Overview } from './Overview'
+import { TableZoom, useTableZoom } from './TableZoom'
 import { WorkspaceHeader, WorkspaceToolbar } from './WorkspaceChrome'
 import { useWorkspace, type SelectionOptions } from './useWorkspace'
 import { usePreference, useTheme } from './preferences'
@@ -70,6 +71,7 @@ function Workspace({
   const workspace = useWorkspace(diff, projections, selection)
   const { table, view } = workspace
   const [theme, setTheme] = useTheme()
+  const [zoomPercent, setZoomPercent] = useTableZoom()
   const [panelOpen, setPanelOpen] = useState(true),
     [mapOpen, setMapOpen] = useState(true)
   const [mobilePanel, setMobilePanel] = useState(false),
@@ -252,6 +254,7 @@ function Workspace({
                     {workspace.rowIds.length} rows <b>×</b> {workspace.columnIds.length} fields
                   </small>
                 )}
+                {table && <TableZoom percent={zoomPercent} onChange={setZoomPercent} />}
                 {!panelVisible && (
                   <button
                     className="jds-icon-btn jds-desktop-panel-btn"
@@ -323,6 +326,7 @@ function Workspace({
               >
                 <DiffGrid
                   table={table}
+                  zoomPercent={zoomPercent}
                   rowIds={workspace.rowIds}
                   columnIds={workspace.columnIds}
                   selected={workspace.target}

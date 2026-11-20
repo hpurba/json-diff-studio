@@ -383,6 +383,7 @@
   border-right: 1px solid var(--jds-border);
 }
 .jds .jds-table-region {
+  container: jds-table / inline-size;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -438,6 +439,34 @@
 .jds .jds-table-title b {
   font-weight: 400;
   margin: 0 3px;
+}
+.jds .jds-table-zoom {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  background: var(--jds-surface);
+  border: 1px solid var(--jds-border);
+  border-radius: 6px;
+}
+.jds .jds-table-zoom button {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--jds-muted);
+}
+.jds .jds-table-zoom .jds-zoom-percent {
+  min-width: 37px;
+  font: 11px var(--jds-mono);
+  color: var(--jds-text);
+}
+.jds .jds-table-zoom button:hover:enabled {
+  background: var(--jds-accent-soft);
+  color: var(--jds-accent);
 }
 .jds .jds-grid-holder {
   flex: 1;
@@ -853,5 +882,30 @@
   }
   .jds .jds-table-title h2 {
     font-size: 14px;
+  }
+}
+
+@container jds-table (max-width: 465px) {
+  .jds .jds-table-title {
+    position: relative;
+    height: 52px;
+    padding-bottom: 13px;
+  }
+  .jds .jds-table-title small {
+    display: block;
+    position: absolute;
+    bottom: 3px;
+    left: 11px;
+    font-size: 10px;
+  }
+  .jds .jds-table-title .jds-table-icon,
+  .jds .jds-table-title code {
+    display: none;
+  }
+  .jds .jds-table-title > div:last-child {
+    flex: none;
+  }
+  .jds .jds-table-title .jds-mobile-changes {
+    padding-inline: 7px;
   }
 }

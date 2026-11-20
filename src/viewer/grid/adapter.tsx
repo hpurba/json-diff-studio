@@ -182,7 +182,7 @@ function cellRules(
 export function createGridAdapter(
   table: TableProjection,
   options: GridAdapterOptions = {},
-): GridOptions<TableRow> {
+): GridOptions<TableRow> & { columnDefs: ColDef<TableRow>[] } {
   const selectedRow = ({ data }: CellClassParams<TableRow>) => {
     const selected = options.getSelection?.()
     return !!selected && data?.id === selected.rowId

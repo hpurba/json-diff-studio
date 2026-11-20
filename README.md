@@ -21,7 +21,7 @@ Open the address Vite prints, normally [http://127.0.0.1:5173](http://127.0.0.1:
 1. Select **Import snapshots**. Choose or drop Before and After files independently. Each valid file immediately updates its side of the comparison. A filename and validation message identify which side needs attention. **Reset to demo** restores the mixed fixture.
 2. Choose a table in the section picker. Imported data is scanned for objects with named records. **Browse every object branch** lets you choose another path. Metadata, scalar roots and changes outside a table are available in the explorer.
 3. Click a cell or use the grid arrow keys and press **Enter**. Hover or keyboard focus shows a brief preview. **Escape** dismisses it. The persistent inspector offers complete values, exact text and path copying, numeric deltas, text highlighting and visible whitespace.
-4. Use **Focus changes** for changed rows and fields, or adjust them separately using its chevron. Use **Fields** to hide individual columns. Click a header to sort. Drag a data header, or focus it and press **Shift + Left/Right**, to move it. Header edges resize columns.
+4. Use **Focus changes** for changed rows and fields, or adjust them separately using its chevron. Use **Fields** to hide individual columns. Click a header to sort. Drag a data header, or focus it and press **Shift + Left/Right**, to move it. Header edges resize columns. Use **−** and **+** in the table header to zoom from 70% to 150%. Click the percentage to return to 100%.
 5. Search paths or values from either snapshot. Choose **All changes** or **Current table** and filter by change kind. Previous/Next wraps through matching canonical events. A hidden selection keeps its inspector. **Clear filters and reveal** can be reversed with **Restore previous view**.
 6. The overview covers every displayed row and field, including offscreen cells, in current grid order. Click the map or focus it and use its arrow keys. The marker identifies the selected cell or row. At narrow widths, the overview button and **Changes** open their respective drawers.
 7. Open **Patterns** for repeated, exactly typed field transitions. Expand a group to inspect its members or focus its rows. Resize the explorer by dragging the divider or focusing it and pressing Left/Right.
@@ -56,7 +56,7 @@ The preview normally opens at [http://127.0.0.1:4173](http://127.0.0.1:4173/). B
 
 Vitest covers validation, RFC 6901 escaping, missing values, structural events, array order, immutability, projections, and exact repeated transitions. Playwright covers grid/list/map synchronization, sort/move/resize, focus/visibility and restoration, navigation, imports, clipboard contents, large change lists, keyboard operation, reduced motion, light/dark themes, responsive layouts and a separate controlled React host.
 
-Release verification on macOS arm64 passed all 25 unit tests and 22 Playwright tests, strict TypeScript, and the production build. The interface was inspected at 1440×900, 1024×768, and narrow phone widths in light and dark themes. The built application was also opened in Chromium and exercised with a replacement file.
+Release verification on macOS arm64 passed all 25 unit tests and 25 Playwright tests, strict TypeScript, and the production build. The interface was inspected at 1440×900, 1024×768, and narrow phone widths in light and dark themes. The built application was also opened in Chromium and exercised with a replacement file.
 
 Run `npm run benchmark` for local medians over fifteen measurements. Results and definitions are in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
@@ -65,7 +65,7 @@ Run `npm run benchmark` for local medians over fifteen measurements. Results and
 - Property names, strings and array positions are exact. A rename or move creates a removal and addition. Arrays compare by index. A leading insertion can change several indexed values.
 - Standard finite JavaScript numbers are used. Numeric spelling is lost during parsing, and integers outside the safe range can round. Numeric strings preserve their exact text. Duplicate names in a parsed object resolve to their last value.
 - The viewer holds both snapshots and projected cells in memory. Its measured target is 300 × 50. Structural JSON and text differences open on demand. Expensive text highlighting has a time/edit budget, with full raw values available for reading and copying.
-- Theme and panel width are stored as presentation preferences. Imported data is discarded when the tab reloads. Clipboard actions require the browser's clipboard permission and a secure context such as localhost.
+- Theme, table zoom, and panel width are stored as presentation preferences. Imported data is discarded when the tab reloads. Clipboard actions require the browser's clipboard permission and a secure context such as localhost.
 
 ## Reuse
 
