@@ -3,7 +3,7 @@ import type { TableRow } from '../../projection'
 import { navigateToTarget, ROW_NAME_COLUMN, type GridTarget } from './adapter'
 
 /** Capture the current handles before AG Grid receives new sizes, then restore
- * against its resized model. Rendering buffers contain offscreen rows/columns. */
+ * against its resized model. Use pixel ranges because the DOM includes offscreen cells. */
 export function retainViewportOnZoom(api: GridApi<TableRow>, selected: GridTarget | null) {
   const vertical = api.getVerticalPixelRange()
   const horizontal = api.getHorizontalPixelRange()

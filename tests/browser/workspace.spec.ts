@@ -91,6 +91,19 @@ test('independent imports reject malformed input and nonfinite numbers while ret
   const storage = await page.evaluate(() => Object.values(localStorage).join(' '))
   expect(storage).not.toContain('Test depot')
 })
+test('imported tables render past the 500-row limit without paging', async ({ page }) => {
+  const records = Object.fromEntries(Array.from({ length: 525 }, (_, i) => [`row-${i}`, { n: i }]))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Import snapshots' }).click()
+  await importSide(page, 'Before', { records })
+  await importSide(page, 'After', { records: { ...records, 'row-0': { n: -1 } } })
+  await dialog(page).getByRole('button', { name: 'Done' }).click()
+  const grid = page.locator('.jds-grid')
+  await expect(grid.locator('.ag-grid-viewport')).toBeVisible()
+  await expect(grid.locator('[role=row][row-id]')).toHaveCount(525)
+  await expect(grid.locator('[row-id="/records/row-524"] [col-id="/n"]')).toHaveText('524')
+})
+
 test('zero-event presets preserve structure and no-match search can be cleared', async ({
   page,
 }) => {
@@ -101,6 +114,16 @@ test('zero-event presets preserve structure and no-match search can be cleared',
     await expect(page.getByText('Snapshots match', { exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Next change' })).toBeDisabled()
   }
+  // A new section with an empty filtered view has no first row to render.
+  await page.getByRole('button', { name: 'Focus changes', exact: true }).click()
+  await page.getByRole('button', { name: 'Select table section' }).click()
+  await page.getByRole('button', { name: 'Suppliers /suppliers' }).click()
+  await expect(page.locator('.jds-table-title h2')).toHaveText('Suppliers')
+  await expect(page.getByText('No rows in the current view')).toBeVisible()
+  await expect(page.locator('.jds-grid')).toHaveAttribute('aria-busy', 'false')
+  await page.getByRole('button', { name: 'Restore full view' }).click()
+  await expect(page.locator('.jds-data-cell').first()).toBeVisible()
+
   await page.getByLabel('Demo preset').selectOption('dense')
   await page.getByRole('textbox', { name: 'Search changes' }).fill('no-such-field-or-value')
   await expect(page.getByText('No matching changes', { exact: true })).toBeVisible()
@@ -172,9 +195,11 @@ for (const size of [
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(size.width)
-    await page.screenshot({ path: info.outputPath('light.png'), animations: 'disabled' })
-    await page.getByRole('button', { name: 'Switch to dark theme' }).click()
     await expect(page.locator('.jds')).toHaveAttribute('data-theme', 'dark')
+    await expect(page.locator('.jds-grid .ag-grid-viewport')).toBeVisible()
+    await page.screenshot({ path: info.outputPath('dark.png'), animations: 'disabled' })
+    await page.getByRole('button', { name: 'Switch to light theme' }).click()
+    await expect(page.locator('.jds')).toHaveAttribute('data-theme', 'light')
     if (size.width < 760) {
       await page.getByRole('button', { name: 'Changes', exact: true }).click()
       await expect(inspector(page)).toBeVisible()
@@ -187,12 +212,12 @@ for (const size of [
       await separator.press('ArrowLeft')
       await expect(separator).toHaveAttribute('aria-valuenow', String(prior + 12))
     }
-    await page.screenshot({ path: info.outputPath('dark.png'), animations: 'disabled' })
+    await page.screenshot({ path: info.outputPath('light.png'), animations: 'disabled' })
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(size.width)
     await page.reload()
-    await expect(page.locator('.jds')).toHaveAttribute('data-theme', 'dark')
+    await expect(page.locator('.jds')).toHaveAttribute('data-theme', 'light')
     expect(issues).toEqual([])
   })
 }

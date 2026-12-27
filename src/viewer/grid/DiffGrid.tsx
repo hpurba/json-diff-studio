@@ -9,7 +9,6 @@ import {
 } from 'react'
 import { AgGridProvider, AgGridReact } from 'ag-grid-react'
 import { themeQuartz, type GridApi } from 'ag-grid-community'
-import { useReducedMotion } from 'motion/react'
 import type { TableProjection, TableRow } from '../../projection'
 import {
   createGridAdapter,
@@ -77,7 +76,22 @@ export function DiffGrid(props: DiffGridProps) {
     latest.current = props
   })
   const previousZoom = useRef(props.zoomPercent ?? 100)
-  const reducedMotion = useReducedMotion()
+
+  // Paint the loader before mounting the full grid. A new section starts a
+  // fresh render, while sorting, zooming and selecting keep the current grid.
+  const [mountPath, setMountPath] = useState<string | null>(null)
+  const [rendered, setRendered] = useState(false)
+  const busy = mountPath !== table.pointer || !rendered
+  useLayoutEffect(() => {
+    setApi(null)
+    setMountPath(null)
+    setRendered(false)
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setMountPath(table.pointer))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [table.pointer])
+
   const lastAxes = useRef<DisplayedAxes | null>(null)
   const axesFrame = useRef(0)
   const previousSelection = useRef<GridTarget | null>(null)
@@ -159,34 +173,54 @@ export function DiffGrid(props: DiffGridProps) {
       data-theme={theme}
       data-ag-theme-mode={theme}
       aria-label="Snapshot comparison table"
+      aria-busy={busy}
       {...preview.handlers}
     >
-      <AgGridProvider modules={diffGridModules}>
-        <AgGridReact<TableRow>
-          {...adapter}
-          rowData={rows}
-          columnDefs={sizing.columnDefs}
-          rowHeight={Math.round(37 * sizing.scale)}
-          headerHeight={Math.round(39 * sizing.scale)}
-          theme={gridTheme}
-          animateRows={!reducedMotion}
-          rowBuffer={4}
-          onGridReady={(e) => setApi(e.api)}
-          onFirstDataRendered={(e) => {
-            if (latest.current.selected) navigateToTarget(e.api, latest.current.selected)
-            scheduleAxes(e)
-          }}
-          onGridSizeChanged={sizing.onGridSizeChanged}
-          onColumnResized={sizing.onColumnResized}
-          onModelUpdated={scheduleAxes}
-          onDisplayedColumnsChanged={scheduleAxes}
-          onColumnMoved={scheduleAxes}
-          onSortChanged={scheduleAxes}
-          onBodyScroll={preview.dismiss}
-          onDragStarted={preview.dismiss}
-          localeText={{ noRowsToShow: 'No rows in the current view' }}
-        />
-      </AgGridProvider>
+      {busy && (
+        <div className="jds-grid-loader" role="status">
+          <span aria-hidden="true" />
+          Preparing table…
+        </div>
+      )}
+      {mountPath === table.pointer && (
+        <div className="jds-grid-content" inert={busy}>
+          <AgGridProvider modules={diffGridModules}>
+            <AgGridReact<TableRow>
+              {...adapter}
+              rowData={rows}
+              columnDefs={sizing.columnDefs}
+              rowHeight={Math.round(37 * sizing.scale)}
+              headerHeight={Math.round(39 * sizing.scale)}
+              theme={gridTheme}
+              animateRows={false}
+              pagination={false}
+              suppressRowVirtualisation
+              suppressColumnVirtualisation
+              suppressMaxRenderedRowRestriction
+              onGridReady={(e) => {
+                setApi(e.api)
+                // Empty tables never emit firstDataRendered.
+                if (!rows.length) setRendered(true)
+              }}
+              onFirstDataRendered={(e) => {
+                if (e.api.isDestroyed()) return
+                if (latest.current.selected) navigateToTarget(e.api, latest.current.selected)
+                scheduleAxes(e)
+                setRendered(true)
+              }}
+              onGridSizeChanged={sizing.onGridSizeChanged}
+              onColumnResized={sizing.onColumnResized}
+              onModelUpdated={scheduleAxes}
+              onDisplayedColumnsChanged={scheduleAxes}
+              onColumnMoved={scheduleAxes}
+              onSortChanged={scheduleAxes}
+              onBodyScroll={preview.dismiss}
+              onDragStarted={preview.dismiss}
+              localeText={{ noRowsToShow: 'No rows in the current view' }}
+            />
+          </AgGridProvider>
+        </div>
+      )}
       {preview.tooltip}
     </div>
   )

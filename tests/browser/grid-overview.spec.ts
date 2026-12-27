@@ -2,7 +2,62 @@ import { expect, test } from '@playwright/test'
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-test('hit testing follows the sorted row and moved field, including virtualized fields', async ({
+test('each comparison shows a loader before revealing every row and field together', async ({
+  page,
+}) => {
+  // Inspect actual paint opportunities. A polling assertion alone could miss a partial first frame.
+  await page.addInitScript(() => {
+    const reveals: unknown[] = []
+    Object.assign(window, { reveals })
+    const visible = (el?: Element | null) =>
+      el?.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+    let sawLoader = false
+    let previous: Element | null = null
+    function sample() {
+      const host = document.querySelector('.jds-grid')
+      const viewport = host?.querySelector('.ag-grid-viewport')
+      const busy = host?.getAttribute('aria-busy') === 'true'
+      const loader = host?.querySelector('.jds-grid-loader[role=status]')
+      if (viewport && visible(viewport)) {
+        if (viewport !== previous) {
+          reveals.push({
+            sawLoader,
+            busy,
+            rows: viewport.querySelectorAll('[role=row][row-id]').length,
+            fields: viewport.querySelectorAll('[role=columnheader][col-id^="/"]').length,
+            cells: viewport.querySelectorAll('.jds-data-cell .jds-value-text').length,
+          })
+          previous = viewport
+          sawLoader = false
+        }
+      } else if (busy && visible(loader)) sawLoader = true
+      if (reveals.length < 2) requestAnimationFrame(sample)
+    }
+    requestAnimationFrame(sample)
+  })
+  await page.goto('/')
+  const reveals = () => page.evaluate(() => Reflect.get(window, 'reveals'))
+  const initial = { sawLoader: true, busy: false, rows: 262, fields: 50, cells: 262 * 50 }
+  await expect.poll(reveals).toEqual([initial])
+
+  const grid = page.locator('.jds-grid')
+  const farCell = grid.locator('[row-id="/inventory/Willow Point"] [col-id="/routingTier"]')
+  await expect(farCell).not.toBeInViewport()
+  await farCell.scrollIntoViewIfNeeded()
+  await expect(farCell).toBeInViewport()
+  await expect(grid.locator('[role=gridcell][col-id^="/"]')).toHaveCount(262 * 50)
+  await expect(grid.locator('[row-id="/inventory/Alder Bay"] [col-id="/status"]')).toHaveText(
+    'Active',
+  )
+
+  await page.getByLabel('Demo preset').selectOption('edge')
+  await expect.poll(reveals).toEqual([
+    initial,
+    { sawLoader: true, busy: false, rows: 4, fields: 9, cells: 4 * 9 },
+  ])
+})
+
+test('hit testing follows the sorted row and moved field, including offscreen fields', async ({
   page,
 }) => {
   await page.goto('/')
