@@ -162,7 +162,7 @@ export function TableMap({ table }: { table: TableProjection }) {
 }
 ```
 
-For a sorted or filtered host grid, replace these default axes with the actual displayed axes. Map hit testing uses those handles. The marker shows selection, and the scope caption shows visible and total dimensions. It does not estimate a viewport from AG Grid's render buffer.
+For a sorted or filtered host grid, replace these default axes with the actual displayed axes. Map hit testing uses those handles. The marker shows selection, and the scope caption shows visible and total dimensions. The map includes all offscreen rows and fields.
 
 ## Theme, layout and animation
 
