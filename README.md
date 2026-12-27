@@ -1,15 +1,24 @@
 # JSON Diff Studio
 
-A read-only, local browser workspace for comparing two hierarchical JSON snapshots. It matches named properties at their complete paths. Use the virtualized AG Grid table to explore After values and the synchronized change list to inspect exactly what changed. Imported files stay in the browser tab.
+Compare two JSON snapshots in a read-only browser workspace. JSON Diff Studio matches properties by their full paths, highlights changes in a table, and shows the original and updated values for each selection. Your files stay in the tab.
 
-![Inventory grid, overview and change inspector](docs/workspace.png)
+The workspace opens in **dark mode** and remembers your theme choice. A spinner appears while the table is prepared. Every row and field in the current view is ready when the table appears, including cells offscreen. Scrolling in either direction requires no pagination or additional loading.
+
+![Dark-mode inventory comparison with Alder Bay selected, the change map on the left, and the inspector showing Pending changing to Active on the right](docs/workspace.png)
+
+## See it in action
+
+Preview a unit cost, click to inspect the difference, then use **Focus changes** and **Patterns** to isolate the 13 rows that switched from Pending to Active.
+
+![Walkthrough of a unit-cost comparison, filtering to changed rows, and exploring a repeated status change](docs/walkthrough.gif)
 
 ## Run locally
 
 Use Node 24 LTS with npm. The lockfile also supports Node 22.12+ in the 22.x line and Node 26+. Development and verification used Node 26.10.0 on macOS arm64.
 
 ```sh
-cd ~/Desktop/json-diff-studio
+git clone https://github.com/hpurba/json-diff-studio.git
+cd json-diff-studio
 npm ci
 npm run dev
 ```
@@ -54,9 +63,7 @@ npm run preview
 
 The preview normally opens at [http://127.0.0.1:4173](http://127.0.0.1:4173/). Browser tests manage a separate Vite server and dependency cache on port 4183. If that port already serves an unrelated application, stop that application's server or change the test port in `playwright.config.ts`. To use an installed Google Chrome with the suite, run `PLAYWRIGHT_CHANNEL=chrome npm run test:browser`.
 
-Vitest covers validation, RFC 6901 escaping, missing values, structural events, array order, immutability, projections, and exact repeated transitions. Playwright covers grid/list/map synchronization, sort/move/resize, focus/visibility and restoration, navigation, imports, clipboard contents, large change lists, keyboard operation, reduced motion, light/dark themes, responsive layouts and a separate controlled React host.
-
-Release verification on macOS arm64 passed all 25 unit tests and 25 Playwright tests, strict TypeScript, and the production build. The interface was inspected at 1440×900, 1024×768, and narrow phone widths in light and dark themes. The built application was also opened in Chromium and exercised with a replacement file.
+Vitest covers validation, RFC 6901 escaping, missing values, structural events, array order, immutability, projections, and exact repeated transitions. Playwright checks the first visible frame of the table, a 525-row import, grid/list/map synchronization, sort/move/resize, focus/visibility and restoration, navigation, imports, clipboard contents, large change lists, keyboard operation, reduced motion, light/dark themes, responsive layouts and a separate controlled React host.
 
 Run `npm run benchmark` for local medians over fifteen measurements. Results and definitions are in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
@@ -64,7 +71,7 @@ Run `npm run benchmark` for local medians over fifteen measurements. Results and
 
 - Property names, strings and array positions are exact. A rename or move creates a removal and addition. Arrays compare by index. A leading insertion can change several indexed values.
 - Standard finite JavaScript numbers are used. Numeric spelling is lost during parsing, and integers outside the safe range can round. Numeric strings preserve their exact text. Duplicate names in a parsed object resolve to their last value.
-- The viewer holds both snapshots and projected cells in memory. Its measured target is 300 × 50. Structural JSON and text differences open on demand. Expensive text highlighting has a time/edit budget, with full raw values available for reading and copying.
+- The viewer holds both snapshots in memory and renders every cell in the current table. Very large tables can take longer to open and use more memory. The benchmark fixture has 300 rows and 50 fields. Structural JSON and text differences open on demand. Expensive text highlighting has a time/edit budget, with full raw values available for reading and copying.
 - Theme, table zoom, and panel width are stored as presentation preferences. Imported data is discarded when the tab reloads. Clipboard actions require the browser's clipboard permission and a secure context such as localhost.
 
 ## Reuse

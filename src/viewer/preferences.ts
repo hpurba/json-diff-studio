@@ -27,7 +27,7 @@ export function usePreference<T extends string | number>(
 export function useTheme() {
   return usePreference<'light' | 'dark'>(
     'theme',
-    'light',
+    'dark',
     (v): v is 'light' | 'dark' => v === 'light' || v === 'dark',
   )
 }

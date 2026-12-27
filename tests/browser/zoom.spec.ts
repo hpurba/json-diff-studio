@@ -11,8 +11,7 @@ async function tableGeometry(page: Page) {
     const pinned = viewport.querySelector('[role="columnheader"][col-id="jds:count"]')
     if (!pinned) throw new Error('Pinned field-count header is unavailable')
     const header = pinned.getBoundingClientRect()
-    // AG Grid renders a buffer beyond the viewport. Count only complete data cells
-    // inside the scrollable area, excluding the header and the two pinned columns.
+    // Count only fully visible data cells, excluding the header and two pinned columns.
     const rows = [...viewport.querySelectorAll('[role="row"][row-id]')].filter((row) => {
       const rect = row.getBoundingClientRect()
       return rect.top >= header.bottom - 0.5 && rect.bottom <= bounds.bottom + 0.5
@@ -52,6 +51,7 @@ test('zoom changes the fully visible row and field count while preserving the co
   await expect(marker).toHaveAttribute('data-column-id', '/status')
   await expect(page.getByText('100%', { exact: true })).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
+  await expect(page.locator('.jds-grid .ag-grid-viewport')).toBeVisible()
   const normal = await tableGeometry(page)
   const unchangedAreas = await surroundingGeometry(page)
   const globalCount = await page.getByTestId('global-count').innerText()
@@ -123,6 +123,7 @@ test('zoom preserves manually resized columns and remembers its percentage on re
   await page.goto('/')
   const header = page.locator('[role="columnheader"][col-id="/stock"]')
   const width = () => header.evaluate((element) => element.getBoundingClientRect().width)
+  await expect(header).toBeVisible()
   const initial = await width()
   await header.focus()
   await header.press('Alt+ArrowRight')

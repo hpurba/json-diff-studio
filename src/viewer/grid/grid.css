@@ -6,6 +6,42 @@
   min-height: 0;
   position: relative;
 }
+.jds-grid-content {
+  height: 100%;
+}
+.jds-grid-content[inert] {
+  visibility: hidden;
+}
+.jds-grid-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--jds-surface, white);
+  color: var(--jds-muted, #53655e);
+  font-size: 13px;
+  font-weight: 550;
+}
+.jds-grid-loader > span {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--jds-accent-soft, #e4f4ee);
+  border-top-color: var(--jds-accent, #096b5b);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jds-grid-loader > span {
+    animation: jds-spin 800ms linear infinite;
+  }
+}
+@keyframes jds-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
 .jds-grid .ag-root-wrapper {
   border-radius: 0;
 }

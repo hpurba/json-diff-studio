@@ -519,6 +519,9 @@
 .jds .jds-status > div {
   flex: 1;
 }
+.jds:has(.jds-grid[aria-busy='true']) .jds-status-ready {
+  visibility: hidden;
+}
 .jds .jds-status-ready svg {
   color: var(--jds-added);
 }

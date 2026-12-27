@@ -4,5 +4,4 @@ export const timing = {
   detail: 0.16,
   group: 0.18,
   panel: 0.21,
-  reveal: 0.18,
 } as const

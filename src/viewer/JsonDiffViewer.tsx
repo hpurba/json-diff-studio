@@ -318,12 +318,7 @@ function Workspace({
               </button>
             )}
             {table ? (
-              <motion.div
-                className="jds-grid-holder"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: reduced ? 0 : timing.reveal, ease }}
-              >
+              <div className="jds-grid-holder">
                 <DiffGrid
                   table={table}
                   zoomPercent={zoomPercent}
@@ -337,7 +332,7 @@ function Workspace({
                   onAxesChange={workspace.onAxes}
                   theme={theme}
                 />
-              </motion.div>
+              </div>
             ) : (
               <div className="jds-no-table">
                 <ListTree size={30} />
